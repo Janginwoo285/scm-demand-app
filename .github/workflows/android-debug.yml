@@ -35,6 +35,21 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Generate Android project
         run: npm run android && npm run sync
+      - name: Use Google Cloud Maven Central mirror
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          count = 0
+          for root in (Path('android'), Path('node_modules/@capacitor')):
+              for p in root.rglob('*.gradle'):
+                  s = p.read_text()
+                  t = s.replace('mavenCentral()', 'maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }')
+                  if t != s:
+                      p.write_text(t)
+                      count += 1
+          print(f'Updated {count} Gradle files')
+          assert count > 0
+          PY
       - name: Build debug APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
