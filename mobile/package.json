@@ -1,0 +1,23 @@
+{
+  "name": "scm-demand-mobile",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "prepareWeb": "node prepare-web.mjs",
+    "android": "npm run prepareWeb && cap add android",
+    "ios": "npm run prepareWeb && cap add ios",
+    "sync": "npm run prepareWeb && cap sync"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/ios": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
